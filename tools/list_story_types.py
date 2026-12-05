@@ -1,3 +1,4 @@
+'''Listing unique story types from data. Created for single use.'''
 import pandas as pd
 from pathlib import Path
 
