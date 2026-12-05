@@ -1,8 +1,6 @@
 STORY_TYPES = [
-
-    "Activity", "Architecture", "Art", "Birthday", "Daily Life", "Document", "Festival", "Food", "Gathering", "Graduation", "Other", "Performance", "Plant", "Portrait", "Scenery", "Sports", "Vehicle", "Wedding"
+'Camping', 'Traditional Festival Celebration', 'Skiing', 'Beach Outing', 'Swimming', '-', 'Dining Out', 'Gym Workout', 'Birthday Party', 'Yoga / Meditation', 'Concert / Live Show', 'Amusement Park', 'Mountain Hiking', 'Wedding Ceremony', 'Ball Sports', 'Outdoor Running', 'Graduation Ceremony', 'Leisure Cycling', 'Dance Activity', 'Exhibition / Museum Visit'
 ]
-
 
 def classify_story_types(album, segment_ids) -> list[str]:
     if len(album) == 0:
