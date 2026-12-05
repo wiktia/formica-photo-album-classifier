@@ -1,7 +1,6 @@
 STORY_TYPES = [
-    "Travel", "Food", "Family", "Friends", "Nature", "City", "Sport",
-    "Culture", "Shopping", "Pets", "Work", "Education", "Celebration",
-    "Wedding", "Daily life", "Nightlife", "Transport", "Wellness", "Other",
+
+    "Activity", "Architecture", "Art", "Birthday", "Daily Life", "Document", "Festival", "Food", "Gathering", "Graduation", "Other", "Performance", "Plant", "Portrait", "Scenery", "Sports", "Vehicle", "Wedding"
 ]
 
 
@@ -14,22 +13,24 @@ def classify_story_types(album, segment_ids) -> list[str]:
     else:
         text = [""] * len(album)
     keywords = {
-        "Food": ("food", "restaurant", "dinner", "lunch", "breakfast", "cafe"),
-        "Family": ("family", "parents", "kids", "children"),
-        "Friends": ("friends", "friend", "party"),
-        "Nature": ("nature", "mountain", "beach", "forest", "hike", "lake"),
-        "Travel": ("travel", "trip", "hotel", "airport", "tour"),
-        "Sport": ("sport", "running", "football", "match", "gym"),
-        "Celebration": ("birthday", "celebration", "cake"),
-        "Wedding": ("wedding", "bride", "groom"),
-        "Work": ("work", "office", "meeting"),
-        "Education": ("school", "study", "class", "graduation"),
-        "Shopping": ("shopping", "mall", "store"),
-        "Pets": ("pet", "dog", "cat"),
-        "Nightlife": ("club", "night", "bar"),
-        "Transport": ("train", "bus", "car", "flight"),
-        "Wellness": ("spa", "health", "gym", "yoga"),
-        "Culture": ("museum", "gallery", "concert", "theater"),
+        "Activity": ("activity", "exercise", "workout", "walking", "cycling", "playing", "running", "hiking"),
+        "Architecture": ("architecture", "building", "house", "tower", "bridge", "church", "historic", "exterior"),
+        "Art": ("art", "painting", "drawing", "sculpture", "gallery", "exhibition", "craft"),
+        "Birthday": ("birthday", "bday", "cake", "candles", "birthday party", "birthday cake"),
+        "Daily Life": ("daily life", "routine", "home", "kitchen", "breakfast", "lunch", "dinner"),
+        "Document": ("document", "paper", "certificate", "form", "passport", "ticket", "sign"),
+        "Festival": ("festival", "fair", "parade", "carnival", "market", "celebration"),
+        "Food": ("food", "meal", "restaurant", "dish", "cuisine", "coffee", "dining"),
+        "Gathering": ("gathering", "friends", "family", "group", "meeting", "party", "social"),
+        "Graduation": ("graduation", "graduate", "diploma", "ceremony", "school"),
+        "Other": ("other", "miscellaneous", "unknown"),
+        "Performance": ("performance", "concert", "stage", "theater", "theatre", "music", "dance", "show"),
+        "Plant": ("plant", "flower", "garden", "tree", "botanical", "floral"),
+        "Portrait": ("portrait", "selfie", "person", "people", "headshot", "human"),
+        "Scenery": ("scenery", "landscape", "mountain", "beach", "lake", "sunset", "forest", "view"),
+        "Sports": ("sports", "sport", "football", "soccer", "basketball", "match", "stadium", "gym"),
+        "Vehicle": ("vehicle", "car", "bus", "train", "bicycle", "motorcycle", "bike", "flight", "airport"),
+        "Wedding": ("wedding", "bride", "groom", "marriage", "engagement"),
     }
     result = []
     for value in text:
