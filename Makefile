@@ -1,18 +1,31 @@
-PYTHONPATH := src
+PY ?= python
 
-.PHONY: test score package check big-album
+.PHONY: setup test package check score big train clean
+
+setup:
+	$(PY) -m pip install -r requirements-dev.txt
 
 test:
-	PYTHONPATH=$(PYTHONPATH) pytest -q
-
-score:
-	PYTHONPATH=$(PYTHONPATH) python tools/local_score.py
+	$(PY) -m pytest -q tests
 
 package:
-	python tools/build_submission.py
+	$(PY) tools/build_submission.py
 
-check:
-	python tools/check_submission.py
+check: package
+	$(PY) tools/check_submission.py dist/submission.zip
 
-big-album:
-	python tools/make_big_album.py
+# local score on held-out albums, using the unpacked submission (dist/stage)
+score: package
+	$(PY) tools/local_score.py dist/stage data/holdout
+
+big:
+	$(PY) tools/make_big_album.py --rows 10000 --out data/big_album.txt
+
+train:
+	$(PY) training/train_segmenter.py
+	$(PY) training/train_noise.py
+	$(PY) training/train_story_type.py
+	$(PY) training/train_key_photos.py
+
+clean:
+	rm -rf dist
